@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  --blue-primary: #2563EB;
+  --blue-dark: #155dfc;
+  --blue-light: #3B82F6;
+  --blue-bg: #F5F8FF;
+  --blue-border: #D6E4FF;
+  --blue-text: #1E293B;
+  --blue-sub: #64748B;
+
+  --bg: linear-gradient(180deg, #F5F9FF 0%, #EAF2FF 100%);
+  --surface: #FFFFFF;
+
+  --navy: #2563EB;
+  --navy-pale: #EFF6FF;
+
+  --text: #111827;
+  --text-mid: #6B7280;
+  --text-dim: #9CA3AF;
+
+  --border: #E5E7EB;
+  --success: #16A34A;
+
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  --r: 8px;
+  --r2: 12px;
+
+  --font-heading: 'Instrument Serif', sans-serif;
+  --font-subheading: 'Poppins', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-logo: "Fraunces", serif;
+  --font-para: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-subheading);
+}
+
+p,
+span,
+label,
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* ── Keyframes (animation-only CSS, per migration policy) ── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* Hide scrollbars on TOC/sidebar panels while keeping scroll */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+*,
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+
+.logo-font {
+  font-family: var(--font-logo) !important;
+}
+
+.heading-font {
+  font-family: var(--font-heading) !important;
+}
+
+.para-font {
+  font-family: var(--font-para) !important;
+}
+
+.sub-heading-font {
+  font-family: var(--font-subheading);
+}
+
+.paragraph-font {
+  font-family: var(--font-body);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, #e5e7eb 1px, transparent 2px),
+    linear-gradient(to bottom, #e5e7eb 1px, transparent 2px);
+  background-size: 40px 40px;
+  z-index: -10;
+}
+
+
+.page-bg {
+  background: linear-gradient(180deg, #F5F9FF 0%, #EAF2FF 100%);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.steps span {
+  margin-left: 20px;
+  color: #9CA3AF;
+}
+
+.steps .active {
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid #E5E7EB;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  margin-top: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #E5E7EB;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.btn-primary {
+  background: #2563EB;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  border: 1px solid #E5E7EB;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+/* reveal effect for all sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+  will-change: transform, opacity;
+
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
