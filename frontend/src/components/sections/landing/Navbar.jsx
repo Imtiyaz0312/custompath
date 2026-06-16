@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { navbarData } from "../../../data/landing/constants";
 
 export default function Navbar() {

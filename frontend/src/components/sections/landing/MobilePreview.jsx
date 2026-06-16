@@ -1,5 +1,6 @@
 import React from "react";
 import { mobilePreviewData } from "../../../data/landing/constants";
+import { Link } from "react-router-dom";
 
 function PhoneMockup({ phone, side }) {
   return (
