@@ -70,12 +70,12 @@ export default function MobilePreview() {
           <p className="text-[#374151] text-sm leading-relaxed mb-6 max-w-sm mx-auto">
             {description}
           </p>
-          <a
-            href={cta.href}
+          <Link
+            to={cta.href}
             className="btn-primary para-font inline-block text-sm font-medium rounded-lg px-5 py-2.5 hover:bg-white hover:text-[#2563EB] border-2 border-[#2563EB] transition-colors duration-200"
           >
             {cta.label}
-          </a>
+          </Link>
         </div>
 
         {/* Right phone */}

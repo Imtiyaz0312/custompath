@@ -1,5 +1,6 @@
 import React from "react";
 import { ctaData } from "../../../data/landing/constants";
+import { Link } from "react-router-dom";
 
 function IconCard({ icon, name }) {
   return (
@@ -86,12 +87,12 @@ export default function FinalCTA() {
             {description}
           </p>
 
-          <a
-            href={cta.href}
+          <Link
+            to={cta.href}
             className="btn-primary para-font inline-block text-sm font-medium rounded-lg px-6 py-3 hover:bg-[#155DFC] transition-colors duration-200 shadow-md"
           >
             {cta.label}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

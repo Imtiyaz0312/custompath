@@ -21,29 +21,80 @@ from services.licence import (
     validate_key,
     get_key_status,
 )
+from services.db import get_coupons_collection, get_db
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
 RAZORPAY_KEY_ID        = os.getenv("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET    = os.getenv("RAZORPAY_KEY_SECRET", "")
-BASE_PRICE_PAISE       = int(os.getenv("BASE_PRICE_PAISE", "99900"))   # ₹999
-COUPON_PRICE_PAISE     = int(os.getenv("COUPON_PRICE_PAISE", "29900"))  # ₹299
-# COUPON_PRICE_PAISE     = int(os.getenv("COUPON_PRICE_PAISE", "100"))  # ₹1
-COUPON_CODE            = "NAVEED70"
-COUPON_MAX_USES        = 500
 
-from services.db import get_coupons_collection
+# ── Database Seeding (First Deploy Only) ──────────────────────────────────────
 
-def _get_coupon_uses() -> int:
-    doc = get_coupons_collection().find_one({"code": COUPON_CODE})
-    return doc.get("uses", 0) if doc else 0
+def initialize_db_settings():
+    """
+    Seeds the database with initial pricing and coupons on the very first run.
+    Once 'system_initialized' is set to True, this block is permanently skipped.
+    """
+    settings_col = get_db()["settings"]
+    
+    # 1. Check the master initialization flag
+    if settings_col.find_one({"_id": "system_initialized"}):
+        return
 
-def _increment_coupon():
+    # 2. Insert Base Price
+    if not settings_col.find_one({"_id": "pricing"}):
+        settings_col.insert_one({
+            "_id": "pricing", 
+            "base_price_paise": int(os.getenv("BASE_PRICE_PAISE", "99900"))
+        })
+
+    # 3. Insert Initial Coupons
+    coupons_col = get_coupons_collection()
+    
+    main_code = os.getenv("COUPON_CODE", "NAVEED70")
+    if not coupons_col.find_one({"code": main_code}):
+        coupons_col.insert_one({
+            "code": main_code,
+            "price_paise": int(os.getenv("COUPON_PRICE_PAISE", "29900")),
+            "max_uses": int(os.getenv("COUPON_MAX_USES", "500")),
+            "uses": 0
+        })
+
+    test_code = os.getenv("TEST_COUPON_CODE", "CPTEST")
+    if not coupons_col.find_one({"code": test_code}):
+        coupons_col.insert_one({
+            "code": test_code,
+            "price_paise": int(os.getenv("TEST_COUPON_PRICE_PAISE", "100")),
+            "max_uses": 10,
+            "uses": 0
+        })
+
+    # 4. Set the Master Flag so this NEVER runs again
+    settings_col.insert_one({
+        "_id": "system_initialized",
+        "status": True,
+        "message": "Initial coupons and pricing seeded."
+    })
+
+# Initialize DB on startup
+initialize_db_settings()
+
+
+# ── DB Readers ────────────────────────────────────────────────────────────────
+
+def get_base_price() -> int:
+    doc = get_db()["settings"].find_one({"_id": "pricing"})
+    return doc.get("base_price_paise", 99900) if doc else 99900
+
+def _get_coupon(code: str) -> dict:
+    if not code: return None
+    return get_coupons_collection().find_one({"code": code.upper()})
+
+def _increment_coupon(code: str):
     get_coupons_collection().update_one(
-        {"code": COUPON_CODE},
-        {"$inc": {"uses": 1}},
-        upsert=True,
+        {"code": code.upper()},
+        {"$inc": {"uses": 1}}
     )
 
 
@@ -77,23 +128,36 @@ def get_razorpay_client():
 
 @router.post("/coupon/check")
 def check_coupon(body: CouponCheckRequest):
-    if body.coupon.upper() != COUPON_CODE:
+    coupon_doc = _get_coupon(body.coupon)
+    if not coupon_doc:
         raise HTTPException(status_code=400, detail="Invalid coupon code.")
-    uses = _get_coupon_uses()
-    if uses >= COUPON_MAX_USES:
+    
+    uses = coupon_doc.get("uses", 0)
+    max_uses = coupon_doc.get("max_uses", 0)
+    
+    if uses >= max_uses:
         raise HTTPException(status_code=400, detail="Coupon limit reached.")
-    return {"valid": True, "discounted_price": COUPON_PRICE_PAISE, "remaining": COUPON_MAX_USES - uses}
+        
+    return {
+        "valid": True, 
+        "discounted_price": coupon_doc.get("price_paise"), 
+        "remaining": max_uses - uses
+    }
 
 @router.post("/payment/create-order")
 def create_order(body: CreateOrderRequest):
     try:
         coupon_applied = False
-        price = BASE_PRICE_PAISE
-        if body.coupon.upper() == COUPON_CODE:
-            uses = _get_coupon_uses()
-            if uses < COUPON_MAX_USES:
-                price = COUPON_PRICE_PAISE
-                coupon_applied = True
+        price = get_base_price()
+        
+        if body.coupon:
+            coupon_doc = _get_coupon(body.coupon)
+            if coupon_doc:
+                uses = coupon_doc.get("uses", 0)
+                max_uses = coupon_doc.get("max_uses", 0)
+                if uses < max_uses:
+                    price = coupon_doc.get("price_paise")
+                    coupon_applied = True
 
         client = get_razorpay_client()
         order = client.order.create({
@@ -132,10 +196,11 @@ def verify_payment(body: VerifyPaymentRequest):
         if not hmac.compare_digest(expected, body.razorpay_signature):
             raise HTTPException(status_code=400, detail="Payment verification failed. Invalid signature.")
 
-        # Generate licence key
         # Increment coupon if used
-        if body.coupon.upper() == COUPON_CODE:
-            _increment_coupon()
+        if body.coupon:
+            coupon_doc = _get_coupon(body.coupon)
+            if coupon_doc and coupon_doc.get("uses", 0) < coupon_doc.get("max_uses", 0):
+                _increment_coupon(body.coupon)
 
         # Generate licence key
         key_doc = generate_licence_key(

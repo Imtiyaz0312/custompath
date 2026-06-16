@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 
 const API = import.meta.env.VITE_API_URL || ''
@@ -227,7 +228,7 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
               <button
                 type="submit"
                 disabled={loading || !inputKey.trim()}
-                className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold mb-4 disabled:opacity-60"
+                className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold mb-4 disabled:opacity-60 cursor-pointer hover:bg-blue-700 transition-colors"
               >
                 {loading ? 'Checking...' : 'Activate Key'}
               </button>
@@ -237,7 +238,7 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
 
             <button
               onClick={() => setPhase('payment')}
-              className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold"
+              className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold cursor-pointer hover:bg-blue-700 transition-colors"
             >
               Buy Access - ₹{basePrice / 100}
             </button>
@@ -246,7 +247,7 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
             {onClose && (
               <button
                 onClick={onClose}
-                className="w-full mt-3 py-2 text-sm font-medium text-[#9BA8B5] hover:text-[#6B7A8D] transition-colors"
+                className="w-full mt-3 py-2 text-sm font-medium text-[#9BA8B5] border-2 rounded-md cursor-pointer hover:border-red-400/40 hover:text-red-400/80 "
               >
                 Close
               </button>
@@ -285,7 +286,7 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
               <button
                 onClick={couponApplied ? () => { setCouponApplied(false); setCoupon(''); setFinalPrice(basePrice) } : handleApplyCoupon}
                 disabled={couponChecking || (!coupon.trim() && !couponApplied)}
-                className={`px-4 h-[41px] rounded-md border-none text-white font-bold text-xs disabled:opacity-50 ${couponApplied ? 'bg-[#C0392B]' : 'bg-blue-600'}`}
+                className={`px-4 h-[41px] rounded-md border-none text-white font-bold text-xs disabled:opacity-50 mt-2 cursor-pointer ${couponApplied ? 'bg-[#C0392B]' : 'bg-blue-600'}`}
               >
                 {couponChecking ? '...' : couponApplied ? 'Remove' : 'Apply'}
               </button>
@@ -301,23 +302,23 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
             <button
               onClick={handlePayment}
               disabled={loading}
-              className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold mb-3 disabled:opacity-60"
+              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white border-none rounded-md text-sm font-bold mb-3 disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Processing...' : `Pay ₹${finalPrice / 100} with Razorpay`}
             </button>
 
             <button
               onClick={() => { setPhase('enter_key'); setError('') }}
-              className="w-full py-2.5 bg-transparent border-[1.5px] border-blue-600 rounded-md text-[13px] text-blue-600"
+              className="w-full py-2.5 bg-transparent border-2 border-blue-600/40  hover:border-blue-600 hover:text-blue-600 rounded-md text-[13px] text-blue-600 flex justify-center gap-2 items-center cursor-pointer"
             >
-              ← Back (I have a key)
+              <ArrowLeft size={18} /> <span>Back (I have a key)</span>
             </button>
 
             {/* Added Close Button */}
             {onClose && (
               <button
                 onClick={onClose}
-                className="w-full mt-3 py-2 text-sm font-medium text-[#9BA8B5] hover:text-[#6B7A8D] transition-colors"
+                className="w-full mt-3 py-2 text-sm font-medium text-[#9BA8B5] transition-colors border hover:border-2 rounded-md cursor-pointer hover:border-red-400/40 hover:text-red-400/80"
               >
                 Close
               </button>
@@ -352,9 +353,9 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
                 onClick={() => {
                   navigator.clipboard.writeText(paidKey)
                   setCopied(true)
-                  setTimeout(() => setCopied(false), 2000)
+                  setTimeout(() => setCopied(false), 3000)
                 }}
-                className="mt-2.5 px-4 py-1.5 bg-white text-blue-600 border-[1.5px] border-blue-600 rounded text-xs"
+                className="mt-2.5 px-4 py-1.5 bg-white text-blue-600 border-[1.5px] border-blue-600 rounded text-xs cursor-pointer transition-colors"
               >
                 {copied ? "Copied!" : "Copy Key"}
               </button>
@@ -362,9 +363,9 @@ export default function LicenceGate({ onValidKey, onClose, children }) {
 
             <button
               onClick={handleContinueAfterPayment}
-              className="w-full py-3.5 bg-blue-600 text-white border-none rounded-md text-sm font-bold"
+              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 cursor-pointer text-white border-none rounded-md text-sm font-bold flex items-center justify-center gap-2 transition-colors"
             >
-              Start Building My Strategy →
+              <span>Start Building My Strategy</span> <ArrowRight size={18} />
             </button>
           </>
         )}

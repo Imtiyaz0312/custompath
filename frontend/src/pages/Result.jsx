@@ -99,9 +99,11 @@ export default function Result() {
   const [pdfProgress, setPdfProgress] = useState(0)
   const [showFeedback, setShowFeedback] = useState(false)
   const [showGate, setShowGate] = useState(false)
-  
-  // Custom Confirmation Modal State
+
+  // Custom Confirmation Modal States
   const [showPdfConfirm, setShowPdfConfirm] = useState(false)
+  const [showRestartConfirm, setShowRestartConfirm] = useState(false)
+
 
   const rawSections = result?.sections || {}
   const sections = Object.fromEntries(
@@ -132,7 +134,7 @@ export default function Result() {
         setShowGate(true)
         return
       }
-      
+
       // Open the styled confirmation modal instead of standard prompt
       setShowPdfConfirm(true)
       return
@@ -302,10 +304,25 @@ export default function Result() {
   }
 
   // ── RESTART ─────────────────────────────────────────────────────
-  async function handleRestart() {
-    const ok = window.confirm('Go back to the beginning? Your strategy will be lost.')
-    if (!ok) return
+  // async function handleRestart() {
+  //   const ok = window.confirm('Go back to the beginning? Your strategy will be lost.')
+  //   if (!ok) return
 
+  //   localStorage.removeItem(LS_VIEW)
+  //   localStorage.removeItem(LS_RESULT)
+  //   localStorage.removeItem(LS_PROFILE)
+  //   localStorage.removeItem(LS_PDF_DOWNLOADED)
+  //   localStorage.removeItem(LS_PDF_CONSUMED)
+  //   clearForm()
+  //   navigate('/', { replace: true })
+  // }
+  // ── RESTART ─────────────────────────────────────────────────────
+  function handleRestart() {
+    setShowRestartConfirm(true) // Just opens the modal
+  }
+
+  function confirmRestart() {
+    setShowRestartConfirm(false)
     localStorage.removeItem(LS_VIEW)
     localStorage.removeItem(LS_RESULT)
     localStorage.removeItem(LS_PROFILE)
@@ -358,6 +375,39 @@ export default function Result() {
                   className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
                 >
                   Use 1 & Download
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Restart confirmation modal ── */}
+      {showRestartConfirm && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[10000] px-4">
+          <div className="bg-white rounded-2xl w-full max-w-[380px] shadow-2xl overflow-hidden">
+            <div className="h-1 bg-blue-600" />
+            <div className="p-7 text-center">
+              <div className="text-4xl mb-3">⚠️</div>
+              <h2 className="text-lg font-semibold text-slate-900 mb-1">
+                Start Over?
+              </h2>
+              <p className="text-xs text-slate-500 mb-5 leading-relaxed">
+                Are you sure you want to go back to the beginning? <strong className="text-slate-900 font-bold">Your current strategy will be lost.</strong>
+              </p>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowRestartConfirm(false)}
+                  className="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-600 hover:text-blue-600 transition-all cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={confirmRestart}
+                  className="flex-1 py-3 rounded-xl bg-red-500/90 text-white text-sm font-semibold hover:bg-red-600 transition-all shadow-[0_4px_14px_rgba(239,68,68,0.35)] cursor-pointer"
+                >
+                  Yes, Start Over
                 </button>
               </div>
             </div>
