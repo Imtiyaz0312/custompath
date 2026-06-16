@@ -37,7 +37,7 @@ export default function ProgressBar({ step, onBack, onStepClick }) {
       <header className="flex items-center justify-between gap-4 px-4 sm:px-8 h-[58px] border-b border-blue-100/50">
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-blue-600 hover:bg-blue-50 px-2 py-1.5 rounded-md transition-all min-w-[65px]"
+          className="flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-blue-600 hover:bg-blue-50 px-2 py-1.5 rounded-md transition-all min-w-[65px] cursor-pointer"
         >
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
             <path d="M9.5 3L5 7.5l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

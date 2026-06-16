@@ -154,7 +154,7 @@ export function GenderRadio({ value, onChange }) {
             onChange={e => onChange(e.target.value)}
             className="h-4 w-4 accent-blue-600"
           />
-          <span className="text-[15px] font-medium text-slate-700">{g === 'male' ? 'Male' : 'Female'}</span>
+          <span className="text-[15px] font-medium text-slate-700 mt-3">{g === 'male' ? 'Male' : 'Female'}</span>
         </label>
       ))}
     </div>
@@ -173,7 +173,7 @@ export function Slider({ value, onChange, min, max, leftLabel, rightLabel, value
           className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-blue-600 border-[2.5px] border-white shadow-[0_2px_10px_rgba(37,99,235,0.3)] pointer-events-none transition-[left] duration-100 linear"
           style={{ left: `${pct}%` }}
         />
-        
+
         <input
           type="range" min={min} max={max} step="1" value={value}
           onChange={e => onChange(Number(e.target.value))}
@@ -277,7 +277,7 @@ export function CityAutocomplete({ value, onChange, onValidChange }) {
         </svg>
 
         <input
-          className="flex-1 border-none outline-none bg-transparent text-sm text-[#2C2C2C] py-2.5"
+          className="flex-1 border-none mb-2 outline-none bg-transparent text-sm text-[#2C2C2C] py-2.5"
           type="text"
           autoComplete="off"
           spellCheck={false}

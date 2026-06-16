@@ -184,7 +184,7 @@ export default function Form() {
               <div className="flex gap-3">
                 <button
                   onClick={() => { setShowConfirm(false); setShowKeyEdit(false) }}
-                  className="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-600 hover:text-blue-600 transition-all"
+                  className="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-600 hover:text-blue-600 transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -195,7 +195,7 @@ export default function Form() {
                     const profileData = JSON.parse(localStorage.getItem(LS_PROFILE))
                     startGenerate(licenceKey, profileData)
                   }}
-                  className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+                  className="flex-1 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all shadow-[0_4px_14px_rgba(37,99,235,0.35)] cursor-pointer"
                 >
                   ✦ Confirm
                 </button>
@@ -205,7 +205,7 @@ export default function Form() {
               {!showKeyEdit ? (
                 <button
                   onClick={() => setShowKeyEdit(true)}
-                  className="w-full mt-3 text-xs text-slate-400 hover:text-blue-600 transition-colors font-medium"
+                  className="w-full mt-3 text-xs text-slate-400 hover:text-blue-600 transition-colors font-medium cursor-pointer"
                 >
                   Use a different key?
                 </button>
@@ -222,7 +222,7 @@ export default function Form() {
                     <span className="font-mono text-xs text-slate-900 tracking-widest truncate">{licenceKey}</span>
                     <button
                       onClick={() => { navigator.clipboard.writeText(licenceKey); setKeyCopied(true); setTimeout(() => setKeyCopied(false), 2000) }}
-                      className="text-xs font-semibold text-blue-600 flex-shrink-0 hover:text-blue-700 transition-colors"
+                      className="text-xs font-semibold text-blue-600 flex-shrink-0 hover:text-blue-700 transition-colors cursor-pointer"
                     >
                       {keyCopied ? '✓ Copied!' : 'Copy'}
                     </button>
@@ -237,11 +237,11 @@ export default function Form() {
                       setShowKeyEdit(false)
                       setShowGate(true)
                     }}
-                    className="w-full py-2.5 rounded-xl bg-amber-500 text-white text-xs font-semibold hover:bg-amber-600 transition-all"
+                    className="w-full py-2.5 rounded-xl bg-amber-500 text-white text-xs font-semibold hover:bg-amber-600 transition-all cursor-pointer"
                   >
                     I've copied it — Change Key
                   </button>
-                  <button onClick={() => setShowKeyEdit(false)} className="w-full mt-1.5 py-2 text-xs font-medium text-slate-400 hover:text-slate-500 transition-colors">
+                  <button onClick={() => setShowKeyEdit(false)} className="w-full mt-1.5 py-2 text-xs font-medium text-slate-400 hover:text-slate-500 transition-colors cursor-pointer">
                     Keep current key
                   </button>
                 </div>
@@ -387,7 +387,7 @@ export default function Form() {
             {step === 4 && (
               <div className="animate-[fadeIn_0.3s_ease]">
                 <Field label="Your city" hint="Select from dropdown — or use manual entry if not found" required>
-                  <CityAutocomplete value={form.location} onChange={v => set('location', v)} onValidChange={setLocOk} />
+                  <CityAutocomplete value={form.location} onChange={v => set('location', v)} onValidChange={setLocOk}  />
                   {tried && !locOk && (
                     <div className="mt-1.5 text-xs font-medium text-red-500">
                       ⚠ Confirm your city from the dropdown, or use "Enter city manually"
