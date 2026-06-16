@@ -38,7 +38,7 @@ export default function FeedbackPopup({ isOpen, onClose, onSubmit }) {
             <p className="text-sm text-slate-500 mb-6">Your feedback helps us improve CustomPath.</p>
             <button
               onClick={onClose}
-              className="px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all"
+              className="px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-all cursor-pointer"
             >
               Close
             </button>
@@ -89,7 +89,7 @@ export default function FeedbackPopup({ isOpen, onClose, onSubmit }) {
             <button
               onClick={handleSubmit}
               disabled={!isValid || submitting}
-              className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all ${isValid
+              className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${isValid
                 ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-[0_4px_14px_rgba(37,99,235,0.3)]'
                 : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 }`}
@@ -99,7 +99,7 @@ export default function FeedbackPopup({ isOpen, onClose, onSubmit }) {
 
             <button
               onClick={onClose}
-              className="w-full mt-2.5 py-2.5 text-sm text-slate-400 hover:text-slate-600 transition-colors"
+              className="w-full mt-2.5 py-2.5 text-sm text-slate-400 ransition-colors border hover:border-2 rounded-md cursor-pointer hover:border-red-400/40 hover:text-red-400/80"
             >
               Skip for now
             </button>

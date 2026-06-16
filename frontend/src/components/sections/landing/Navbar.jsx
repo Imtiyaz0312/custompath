@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link,   useNavigate } from "react-router-dom";
 import { navbarData } from "../../../data/landing/constants";
 
 export default function Navbar() {
   const { logo, cta } = navbarData;
+  const navigate = useNavigate();
 
   return (
     <nav className="sticky border-b border-[#E5E7EB] top-0 left-0 right-0 z-50 bg-white ">
@@ -13,12 +14,12 @@ export default function Navbar() {
       </Link>
 
       {/* CTA */}
-      <Link
-        to={cta.href}
-        className="btn-primary para-font text-xs font-semibold rounded-md px-4 py-2 hover:bg-[#155DFC] transition-colors duration-200"
+      <button
+        onClick={() => navigate("/form", { state: { resetStep: true } })}
+        className="btn-primary para-font text-xs font-semibold rounded-md px-4 py-2 hover:bg-[#155DFC] transition-colors duration-200 cursor-pointer"
       >
         {cta.label}
-      </Link>
+      </button>
       </div>
     </nav>
   );

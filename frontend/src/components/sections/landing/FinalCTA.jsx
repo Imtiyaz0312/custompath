@@ -1,6 +1,6 @@
 import React from "react";
 import { ctaData } from "../../../data/landing/constants";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function IconCard({ icon, name }) {
   return (
@@ -33,6 +33,8 @@ function IconTrack({ items, direction }) {
 
 export default function FinalCTA() {
   const { heading, headingLine2, description, cta, trackA, trackB } = ctaData;
+  const navigate = useNavigate();
+
 
   return (
     <section className="relative overflow-hidden py-8 sm:py-24 px-4 bg-[#F4F7FF] max-w-[1200px] mx-auto min-h-[700px] sm:min-h-[320px] sm:max-h-[320px] flex items-end sm:items-center font-sans">
@@ -87,12 +89,12 @@ export default function FinalCTA() {
             {description}
           </p>
 
-          <Link
-            to={cta.href}
-            className="btn-primary para-font inline-block text-sm font-medium rounded-lg px-6 py-3 hover:bg-[#155DFC] transition-colors duration-200 shadow-md"
+          <button
+            onClick={() => navigate("/form", { state: { resetStep: true } })}
+            className="btn-primary para-font inline-block text-sm font-medium rounded-lg px-6 py-3 hover:bg-[#155DFC] transition-colors duration-200 shadow-md cursor-pointer"
           >
             {cta.label}
-          </Link>
+          </button>
         </div>
       </div>
     </section>
