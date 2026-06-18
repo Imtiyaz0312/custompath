@@ -7,12 +7,15 @@ import TrustedCompanies from "../components/sections/landing/TrustedCompanies";
 import FinalCTA from "../components/sections/landing/FinalCTA";
 import Navbar from "../components/sections/landing/Navbar";
 import Footer from "../components/sections/landing/Footer";
+import useIsMobile from "../lib/useIsMobile";
+import MobileHero from "../components/sections/landing/MobileHero";
 
 export default function Landing() {
+  const isMObile = useIsMobile();
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <Hero />
+      {isMObile ? <MobileHero /> : <Hero />}
       <Overview />
       <ProcessSteps />
       <MobilePreview />

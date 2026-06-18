@@ -467,8 +467,8 @@ IMPORTANT LANGUAGE RULES
 
         raw_text = response.choices[0].message.content.strip()
 
-        print("\n================ RAW LLM RESPONSE ================\n")
-        print(raw_text[:4000])
+        # print("\n================ RAW LLM RESPONSE ================\n")
+        # print(raw_text[:4000])
 
         # =================================================
         # Parse JSON Safely
@@ -651,17 +651,17 @@ IMPORTANT LANGUAGE RULES
         # Debug Output
         # =================================================
 
-        print(
-            "\n================ FINAL NORMALIZED OUTPUT ================\n"
-        )
+        # print(
+        #     "\n================ FINAL NORMALIZED OUTPUT ================\n"
+        # )
 
-        for k in EXPECTED_SECTIONS:
+        # for k in EXPECTED_SECTIONS:
 
-            preview = str(
-                sections.get(k, "")
-            )[:200]
+        #     preview = str(
+        #         sections.get(k, "")
+        #     )[:200]
 
-            print(f"{k}: {preview}\n")
+        #     print(f"{k}: {preview}\n")
 
         # =================================================
         # Return Final Clean Output

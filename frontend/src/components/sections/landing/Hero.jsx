@@ -91,7 +91,7 @@ export default function Hero() {
       </div>
 
       {/* Hero Text Section (With Small Cards) */}
-      <div className="relative z-10 max-w-4xl mx-auto mb-12">
+      <div className="relative z-10 max-w-4xl mx-auto -mb-12 md:mb-12">
 
         {/* --- 3 SMALL CARDS IN TEXT SECTION --- */}
         {/* 1. Calendar "28" */}
@@ -135,7 +135,7 @@ export default function Hero() {
       </div>
 
       {/* --- INTERACTIVE UI COMPOSITE --- */}
-      <div className="relative z-10 w-full max-w-[1000px] mx-auto h-[600px] sm:h-[600px] lg:h-[540px] flex items-start justify-center mt-12">
+      <div className="relative z-10 w-full max-w-[1000px] mx-auto h-[700px] sm:h-[600px] lg:h-[540px] flex items-start justify-center mt-0 md:mt-12">
 
         <StrategyReportCard />
 
@@ -178,7 +178,7 @@ export default function Hero() {
         </div>
 
         {/* 2. Executive Summary (Top Left - slides from left) */}
-        <div className="reveal-left  float-element absolute right-0 md:left-[4%] -top-0 w-[240px] bg-white rounded-[20px] shadow-2xl border border-slate-50 p-4 -z-30 rotate-[-6deg] text-left origin-center ">
+        <div className="reveal-left  float-element absolute right-0 md:left-[4%] -top-0 w-[240px] bg-white rounded-[20px] shadow-2xl border border-slate-50 p-4 -z-30 rotate-[-6deg] text-left origin-center hidden md:block ">
           <div className="absolute -top-8 -left-6 flex">
             <img src={heroData.personImages[0]} alt="Avatar" className="w-16 h-16 rounded-full border-[5px] border-white shadow-lg object-cover" />
           </div>
@@ -200,7 +200,7 @@ export default function Hero() {
         </div>
 
         {/* 3. Businessman Image (Bottom Left - slides from left) */}
-        <div className="reveal-left float-element absolute max-md:-scale-x-100 right-[-4%] md:left-[8%] bottom-[0%] md:bottom-[4%] w-[200px] bg-white rounded-3xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)] p-2 z-30 !rotate-[8deg] md:!rotate-[-8deg] origin-center block">
+        <div className="reveal-left float-element absolute max-md:-scale-x-100 right-[-4%] md:left-[8%] bottom-[0%] md:bottom-[4%] w-[200px] bg-white rounded-3xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)] p-2 z-30 !rotate-[8deg] md:!rotate-[-8deg] origin-center  hidden md:block">
           <img
             src={heroData.personImages[2]}
             alt="Business Professional"

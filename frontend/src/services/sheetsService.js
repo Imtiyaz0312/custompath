@@ -21,16 +21,15 @@ export function trackLeadUnpaid(profile, licenceKey) {
     profile,
     licence_key: licenceKey || null,
     payment: false,
-    timestamp: new Date().toISOString(),
   })
 }
 
 // Called after successful payment/key consumption
 export function trackLeadPaid(profile, licenceKey) {
   post('/api/leads/profile/update-status', {
-    licence_key: licenceKey, // Used to find and update the record
+    profile,
+    licence_key: licenceKey || null, // Used to find and update the record
     payment: true,
-    timestamp: new Date().toISOString(),
   })
 }
 
@@ -40,7 +39,6 @@ export function trackUserUnpaid(user) {
   post('/api/leads/user', {
     user, // expects { name, age, occupation, email }
     paid_user: false,
-    timestamp: new Date().toISOString(),
   })
 }
 
@@ -48,7 +46,6 @@ export function trackUserPaid(email) {
   post('/api/leads/user/update-status', {
     email, // Used to find and update the record
     paid_user: true,
-    timestamp: new Date().toISOString(),
   })
 }
 
@@ -57,6 +54,5 @@ export function trackDownload(profile, licenceKey) {
     profile,
     licence_key: licenceKey || null,
     event: 'download',
-    timestamp: new Date().toISOString(),
   })
 }

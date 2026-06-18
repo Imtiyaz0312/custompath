@@ -116,6 +116,9 @@ textarea {
   scrollbar-width: none;
 }
 
+.font-pacifico {
+  font-family: 'Pacifico', cursive !important;
+}
 
 .logo-font {
   font-family: var(--font-logo) !important;

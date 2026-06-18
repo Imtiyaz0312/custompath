@@ -8,6 +8,12 @@ import hero2 from "../../assets/landing/hero2.jpg";
 import heroBig from "../../assets/landing/heroBig.jpg";
 import heroBottom from "../../assets/landing/heroBottom.jpg";
 
+import mobilehero1 from "../../assets/landing/mobilehero1.jpeg";
+import mobilehero2 from "../../assets/landing/mobilehero2.png";
+import mobilehero3 from "../../assets/landing/mobilehero3.png";
+import mobilehero4 from "../../assets/landing/mobilehero4.png";
+import mobilehero5 from "../../assets/landing/mobilehero5.png";
+
 import student from "../../assets/landing/student.jpg";
 import jobseeker from "../../assets/landing/jobseeker.jpg";
 import entrepreneur from "../../assets/landing/entrepreneur.jpg";
@@ -290,3 +296,26 @@ export const footerData = {
     { label: "Terms of Service", href: "#" },
   ],
 };
+
+
+// ─── Mobile Hero (About page, mobile breakpoint only) ───────────────────────────
+export const mobileHeroNavbar = {
+  logo: "CustomPath",
+  cta: { label: "Built My Strategy", href: "#" },
+};
+ 
+export const mobileHeroContent = {
+  titleLine1: "Get A",
+  highlightedText: "Personalized Strategy",
+  titleLine2: "Built Specifically For You",
+  description:
+    "Stop guessing your next move. CustomPath analyzes your goals, skills, experience, resources, and challenges to create a clear step-by-step roadmap designed around your unique situation.",
+};
+ 
+export const mobileHeroImages = [
+  { id: 1, image: mobilehero1 },
+  { id: 2, image: mobilehero2 },
+  { id: 3, image: mobilehero3 },
+  { id: 4, image: mobilehero4 },
+  { id: 5, image: mobilehero5 },
+];

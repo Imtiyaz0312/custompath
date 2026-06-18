@@ -430,7 +430,7 @@ export default function Result() {
             {/* PDF Download Button */}
             <div className="flex flex-col items-end gap-1">
               <button
-                className={`px-5 py-2.5 text-white rounded-lg text-[13px] flex items-center gap-1.5 transition-colors ${dlWarn ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700'}`}
+                className={`px-5 py-2.5 text-white rounded-lg text-[13px] flex items-center gap-1.5 transition-colors ${dlWarn ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700 cursor-pointer'}`}
                 onClick={handleDownloadClick}
                 disabled={downloading}
                 title={dlWarn ? 'Re-downloading costs 1 licence use' : 'Download your strategy as a PDF'}
@@ -456,11 +456,11 @@ export default function Result() {
               )}
             </div>
 
-            <button className="hidden md:inline-flex px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] hover:bg-slate-50 transition-colors" onClick={handleRestart}>
+            <button className="hidden md:inline-flex px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] hover:bg-slate-50 transition-colors cursor-pointer" onClick={handleRestart}>
               Start Over
             </button>
             <button
-              className="hidden md:inline-flex px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] hover:bg-slate-50 transition-colors"
+              className="hidden md:inline-flex px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] hover:bg-slate-50 transition-colors cursor-pointer"
               onClick={() => setShowFeedback(true)}
             >
               Give Feedback
@@ -476,7 +476,7 @@ export default function Result() {
             <div className="w-[260px] h-full bg-white p-4 animate-[slideIn_0.25s_ease]" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between mb-4">
                 <span>Contents</span>
-                <button onClick={() => setTocOpen(false)}>✕</button>
+                <button onClick={() => setTocOpen(false)} className='cursor-pointer'>✕</button>
               </div>
               <nav className="flex flex-col gap-1">
                 {presentSections.map((sec, i) => (
@@ -486,8 +486,8 @@ export default function Result() {
                   </a>
                 ))}
               </nav>
-              <button className="mt-6 w-full text-center px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px]" onClick={handleRestart}>Start Over</button>
-              <button className="mt-2 w-full text-center px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px]" onClick={() => setShowFeedback(true)}>Give Feedback</button>
+              <button className="mt-6 w-full text-center px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] cursor-pointer" onClick={handleRestart}>Start Over</button>
+              <button className="mt-2 w-full text-center px-4 py-3 bg-transparent border border-slate-200 rounded-lg text-[13px] cursor-pointer" onClick={() => setShowFeedback(true)}>Give Feedback</button>
             </div>
           </div>
         )}
@@ -591,7 +591,6 @@ export default function Result() {
                   feedback,
                   rating,
                   profile: profile,
-                  timestamp: new Date().toISOString(),
                 }),
               })
               toast('Thank you for your feedback! 🙏', 'success')

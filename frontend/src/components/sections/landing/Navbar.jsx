@@ -6,7 +6,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   return (
-    <nav className="sticky border-b border-[#E5E7EB] top-0 left-0 right-0 z-50 bg-white ">
+    <nav className="sticky border-b border-[#E5E7EB] top-0 left-0 right-0 z-[100] bg-white ">
       <div className="flex items-center justify-between px-6 md:px-10 py-3 max-w-7xl mx-auto">
         {/* Logo */}
       <Link to="/" className="logo-font text-base md:text-lg font-bold text-[#111827]">

@@ -4,8 +4,8 @@ export default function Footer() {
   const { copyright, email, links } = footerData;
 
   return (
-    <footer className="py-5 px-6 md:px-10 border-t border-[#E5E7EB] bg-white">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row order-2 sm:order-1 items-center justify-between gap-3 text-xs text-[#64748B]">
+    <footer className="py-5 px-6 md:px-10 border-t border-[#E5E7EB] bg-[#0F1C30]">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row order-2 sm:order-1 items-center justify-between gap-3 text-xs text-white/80">
         {/* Left — copyright */}
         <div className="order-2 sm:order-1">{copyright}</div>
 

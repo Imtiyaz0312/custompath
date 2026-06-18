@@ -100,11 +100,17 @@ export default function Form() {
     if (!ok) return
 
     // 1. Form is valid. Prepare and save profile data immediately.
+    // Inside doSubmit() in Form.jsx
+    const tempLeadId = `lead_${Date.now()}`
+    localStorage.setItem('cp_temp_lead_id', tempLeadId)
+
     const profileData = {
       ...form,
+      lead_id: tempLeadId, // Add this to the profile payload
       weekly_hours: String(form.weekly_hours),
       risk_level: RISK_MAP[form.risk_level],
     }
+    
     localStorage.setItem(LS_PROFILE, JSON.stringify(profileData))
     // 2. Prepare user data (with a temporary unique email)
     const tempEmail = `user_${Date.now()}@temp.custompath.com`
@@ -116,6 +122,8 @@ export default function Form() {
     }
     // Save this email so the Generating page knows who to update later
     localStorage.setItem('cp_temp_email', tempEmail)
+
+
 
     // Track UNPAID lead right now
     trackLeadUnpaid(profileData, licenceKey)
@@ -387,7 +395,7 @@ export default function Form() {
             {step === 4 && (
               <div className="animate-[fadeIn_0.3s_ease]">
                 <Field label="Your city" hint="Select from dropdown — or use manual entry if not found" required>
-                  <CityAutocomplete value={form.location} onChange={v => set('location', v)} onValidChange={setLocOk}  />
+                  <CityAutocomplete value={form.location} onChange={v => set('location', v)} onValidChange={setLocOk} />
                   {tried && !locOk && (
                     <div className="mt-1.5 text-xs font-medium text-red-500">
                       ⚠ Confirm your city from the dropdown, or use "Enter city manually"

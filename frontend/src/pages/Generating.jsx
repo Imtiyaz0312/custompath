@@ -5,6 +5,7 @@ import { clearForm } from '../services/formPersistence.js'
 import { trackLeadPaid, trackUserPaid } from '../services/sheetsService.js' // Add this
 
 const API = import.meta.env.VITE_API_URL || ''
+const TEST_MODE = import.meta.env.VITE_TEST_MODE || 'false'
 
 const LS_RESULT = 'cp_result'
 const LS_PDF_DOWNLOADED = 'cp_pdf_downloaded'
@@ -120,10 +121,13 @@ export default function Generating() {
         localStorage.setItem(LS_PDF_CONSUMED, 'false')
         localStorage.setItem(LS_RESULT, JSON.stringify(data))
 
-        clearForm()
+        if (TEST_MODE == 'false')
+          clearForm()
         // NEW: Mark the lead as PAID in MongoDB and move them to Sheet 3
-        trackLeadPaid(profile, licenceKey)
+        const savedLeadId = localStorage.getItem('cp_temp_lead_id')
+        const payloadProfile = { ...profile, lead_id: savedLeadId }
 
+        trackLeadPaid(payloadProfile, licenceKey)
         // Grab the temp email we saved in Form.jsx and update the user
         const savedEmail = localStorage.getItem('cp_temp_email')
         if (savedEmail) {
