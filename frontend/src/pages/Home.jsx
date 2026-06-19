@@ -14,7 +14,7 @@ import {
 import cardsData, { fieldsData, stagesData } from "../data/home/cardsData";
 
 // custom hook for scroll reveal animation
-export const useReveal = () => {
+const useReveal = () => {
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
 
@@ -43,109 +43,48 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   return (
-    <nav className="relative flex justify-between items-center p-4 bg-white border-b border-gray-100 sticky top-0 z-50">
-      {/* Logo */}
-      <Link
-        to="/"
-        className="font-bold text-xs sm:text-sm md:text-base no-underline text-inherit hover:opacity-80 transition-opacity logo-font"
-      >
-        Custom<span className="text-blue-600 logo-font">Path</span>
-      </Link>
+    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
+      <div className="flex justify-between items-center p-4 max-w-7xl mx-auto">
+        {/* Logo */}
+        <Link
+          to="/"
+          className="font-bold text-sm sm:text-base md:text-lg no-underline text-inherit hover:opacity-80 transition-opacity logo-font"
+        >
+          Custom<span className="text-blue-600 logo-font">Path</span>
+        </Link>
 
-      {/* Desktop Links */}
-      <div className="hidden md:flex space-x-8 text-xs lg:text-sm font-medium text-gray-600">
-        <a
-          href="#thinkingSystem"
-          className="hover:text-blue-600"
-        >
-          System
-        </a>
-        <a
-          href="#how-it-works"
-          className="hover:text-blue-600"
-        >
-          How it works
-        </a>
-        <a
-          href="#capabilities"
-          className="hover:text-blue-600"
-        >
-          Capabilities
-        </a>
-        <a
-          href="#stages"
-          className="hover:text-blue-600"
-        >
-          Your Stage
-        </a>
-      </div>
-
-      {/* Desktop Button */}
-      <div className="hidden md:block">
-        <button
-          className="flex items-center justify-center text-xs md:text-sm font-medium rounded-lg px-4 py-2 bg-[#2563EB] hover:bg-[#3B82F6] hover:text-white border-2 border-[#2563EB] transition-colors duration-200 text-white cursor-pointer z-20 group/item  hover:shadow-0 hover:shadow-blue-600/10" onClick={() => navigate("/form", { state: { resetStep: true } }, { state: { resetStep: true } })}
-        >
-          Take Me Forward
-          <ChevronRight
-            size={18}
-            className="ml-1 mt-0.5 text-white group-hover/item:text-white transition-colors duration-200"
-          />
-        </button>
-      </div>
-
-      {/* Mobile Hamburger */}
-      {open ? (
-        <button
-          className="md:hidden text-2xl cursor-pointer"
-          onClick={() => setOpen(!open)}
-        >
-          <X
-            size={24}
-            className="text-gray-600"
-          />
-        </button>
-      ) : (
-        <button
-          className="md:hidden text-2xl cursor-pointer"
-          onClick={() => setOpen(!open)}
-        >
-          <TextAlignEnd
-            size={24}
-            className="text-gray-600"
-          />
-        </button>
-      )}
-
-      {/* Mobile Menu */}
-      {open && (
-        <div className="absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-center py-8 space-y-4 md:hidden text-sm font-normal">
+        {/* Desktop Links */}
+        <div className="hidden md:flex space-x-8 text-xs lg:text-sm font-medium text-gray-600">
           <a
             href="#thinkingSystem"
-            className="w-full text-center"
+            className="hover:text-blue-600"
           >
-            SYSTEM
+            System
           </a>
           <a
             href="#how-it-works"
-            className="w-full text-center"
+            className="hover:text-blue-600"
           >
-            HOW IT WORKS
+            How it works
           </a>
           <a
             href="#capabilities"
-            className="w-full text-center"
+            className="hover:text-blue-600"
           >
-            CAPABILITIES
+            Capabilities
           </a>
           <a
             href="#stages"
-            className="w-full text-center"
+            className="hover:text-blue-600"
           >
-            YOUR STAGE
+            Your Stage
           </a>
+        </div>
 
+        {/* Desktop Button */}
+        <div className="hidden md:block">
           <button
-            className="flex items-center justify-center text-xs md:text-sm font-medium rounded-lg px-4 py-2 bg-[#2563EB] hover:bg-[#3B82F6] hover:text-white border-2 border-[#2563EB] transition-colors duration-200 text-white cursor-pointer z-20 group/item hover:shadow-0 hover:shadow-blue-600/10" onClick={() => navigate("/form", { state: { resetStep: true } }, { state: { resetStep: true } })}
+            className="flex items-center justify-center text-xs md:text-sm font-medium rounded-lg px-4 py-2 bg-[#2563EB] hover:bg-[#3B82F6] hover:text-white border-2 border-[#2563EB] transition-colors duration-200 text-white cursor-pointer z-20 group/item  hover:shadow-0 hover:shadow-blue-600/10" onClick={() => navigate("/form", { state: { resetStep: true } }, { state: { resetStep: true } })}
           >
             Take Me Forward
             <ChevronRight
@@ -154,7 +93,70 @@ const Navbar = () => {
             />
           </button>
         </div>
-      )}
+
+        {/* Mobile Hamburger */}
+        {open ? (
+          <button
+            className="md:hidden text-2xl cursor-pointer"
+            onClick={() => setOpen(!open)}
+          >
+            <X
+              size={24}
+              className="text-gray-600"
+            />
+          </button>
+        ) : (
+          <button
+            className="md:hidden text-2xl cursor-pointer"
+            onClick={() => setOpen(!open)}
+          >
+            <TextAlignEnd
+              size={24}
+              className="text-gray-600"
+            />
+          </button>
+        )}
+
+        {/* Mobile Menu */}
+        {open && (
+          <div className="absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-center py-8 space-y-4 md:hidden text-sm font-normal">
+            <a
+              href="#thinkingSystem"
+              className="w-full text-center"
+            >
+              SYSTEM
+            </a>
+            <a
+              href="#how-it-works"
+              className="w-full text-center"
+            >
+              HOW IT WORKS
+            </a>
+            <a
+              href="#capabilities"
+              className="w-full text-center"
+            >
+              CAPABILITIES
+            </a>
+            <a
+              href="#stages"
+              className="w-full text-center"
+            >
+              YOUR STAGE
+            </a>
+
+            <button
+              className="flex items-center justify-center text-xs md:text-sm font-medium rounded-lg px-4 py-2 bg-[#2563EB] hover:bg-[#3B82F6] hover:text-white border-2 border-[#2563EB] transition-colors duration-200 text-white cursor-pointer z-20 group/item hover:shadow-0 hover:shadow-blue-600/10" onClick={() => navigate("/form", { state: { resetStep: true } }, { state: { resetStep: true } })}
+            >
+              Take Me Forward
+              <ChevronRight
+                size={18}
+                className="ml-1 mt-0.5 text-white group-hover/item:text-white transition-colors duration-200"
+              />
+            </button>
+          </div>
+        )}
+      </div>
     </nav>
   );
 };
@@ -206,7 +208,7 @@ const Hero = () => {
           />
         </button>
       </div>
-      <div className="w-full sm:w-2/3 mx-auto mt-10">
+      <div className="w-full sm:w-2/3 max-w-7xl mx-auto mt-10">
         <ul className="flex justify-between text-xs list-disc list-inside text-gray-500">
           <li className="flex items-center justify-center">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>

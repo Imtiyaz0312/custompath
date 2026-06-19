@@ -28,16 +28,16 @@ import logo1 from "../../assets/about/cta/1.png";
 import logo2 from "../../assets/about/cta/2.png";
 import logo3 from "../../assets/about/cta/3.png";
 import logo4 from "../../assets/about/cta/4.png";
-import logo5 from "../../assets/about/cta/5.png";
+import logo5 from "../../assets/about/cta/5.jpeg";
 import logo6 from "../../assets/about/cta/6.png";
 import logo7 from "../../assets/about/cta/7.png";
 import logo8 from "../../assets/about/cta/8.png";
-import logo9 from "../../assets/about/cta/9.png";
-import logo10 from "../../assets/about/cta/10.png";
-import logo11 from "../../assets/about/cta/11.png";
-import logo12 from "../../assets/about/cta/12.png";
-import logo13 from "../../assets/about/cta/13.png";
-import logo14 from "../../assets/about/cta/14.png";
+import logo9 from "../../assets/about/cta/9.jpeg";
+import logo10 from "../../assets/about/cta/10.jpeg";
+import logo11 from "../../assets/about/cta/11.jpeg";
+import logo12 from "../../assets/about/cta/12.jpeg";
+import logo13 from "../../assets/about/cta/13.jpeg";
+import logo14 from "../../assets/about/cta/14.jpeg";
 
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
@@ -246,7 +246,7 @@ export const finalCtaData = {
     { id: 2, name: "loveclip", logo: logo2, top: "50%", left: "5%" },
     { id: 3, name: "M", logo: logo3, top: "30%", left: "15%" },
     { id: 4, name: "chameleon", logo: logo4, top: "70%", left: "15%" },
-    { id: 5, name: "datavora", logo: logo5, top: "45%", left: "25%", className: "h-12 !w-20 object-cover" },
+    { id: 5, name: "luminex", logo: logo5, top: "45%", left: "25%" },
     { id: 6, name: "OB", logo: logo6, top: "25%", left: "35%" },
     { id: 7, name: "sushi", logo: logo7, top: "15%", left: "45%" },
     { id: 8, name: "paint", logo: logo8, top: "15%", left: "55%" },

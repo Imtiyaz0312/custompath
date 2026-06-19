@@ -134,6 +134,8 @@ export const CHALLENGES = ['No technical skills', 'Limited network', 'No marketi
 export const FOCUSES = ['Fast cash flow first', 'Long-term scalable', 'Bootstrapped / lean', 'Investor-ready', 'Solo operator', 'Build a team', 'Digital-first', 'Local market focus']
 export const EDUCATIONS = ["High School", "Diploma / Certificate", "Bachelor's Degree", "Master's Degree", "PhD / Doctorate", "Self-taught / No degree"]
 
+export const OUTPUT_LANGUAGES = ["English", "Hinglish (Roman Hindi)"];
+
 export const PAGE_TITLES = ['Personal Profile', 'Business Interests', 'Money & Timeline', 'Ground Reality', 'Review & Generate']
 export const PAGE_DESCS = [
   'Your background shapes every recommendation we make.',

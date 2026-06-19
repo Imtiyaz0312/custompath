@@ -12,7 +12,7 @@ import {
 import {
   STEPS, STRENGTHS, INDUSTRIES, BIZ_MODELS, CAPITALS, INCOMES, TIMELINES, RISK_MAP,
   CHALLENGES, FOCUSES, EDUCATIONS, EXPERIENCE_LEVELS, WORK_RESTRICTIONS, PRICE_ZONES,
-  PAGE_TITLES, PAGE_DESCS, getMissing, resetStepFields,
+  PAGE_TITLES, PAGE_DESCS, getMissing, resetStepFields, OUTPUT_LANGUAGES,
 } from '../data/formConstants.js'
 import {
   saveForm, loadForm, saveLocOk, loadLocOk, saveStep, loadStep, initForm, clearForm,
@@ -110,7 +110,7 @@ export default function Form() {
       weekly_hours: String(form.weekly_hours),
       risk_level: RISK_MAP[form.risk_level],
     }
-    
+
     localStorage.setItem(LS_PROFILE, JSON.stringify(profileData))
     // 2. Prepare user data (with a temporary unique email)
     const tempEmail = `user_${Date.now()}@temp.custompath.com`
@@ -448,18 +448,13 @@ export default function Form() {
                 </div>
 
                 <Field label="Preferred Output Language" required err={hasErr('language')}>
-                  <select
-                    className="w-full border-[1.5px] rounded-lg bg-white text-[#2C2C2C] text-sm px-3.5 py-2.5 outline-none transition-colors border-blue-100 focus:border-blue-600 focus:ring-[3px] focus:ring-blue-600/15 appearance-none cursor-pointer"
+                  <SelectInput
                     value={form.language}
-                    onChange={e => set('language', e.target.value)}
-                    style={{
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg width='11' height='7' viewBox='0 0 11 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23CBCBCB' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")`,
-                      backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center',
-                    }}
-                  >
-                    <option value="English">English</option>
-                    <option value="Roman Hindi">Hinglish (Roman Hindi)</option>
-                  </select>
+                    onChange={v => set('language', v)}
+                    options={OUTPUT_LANGUAGES}
+                    placeholder="Select language…"
+                    err={hasErr('language')}
+                  />
                 </Field>
 
                 <Field label="Strategy direction" hint="Choose one to guide the AI's emphasis" required err={hasErr('strategy')}>
