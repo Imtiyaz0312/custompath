@@ -56,11 +56,12 @@ h6 {
 }
 
 p,
+button,
 span,
 label,
 input,
 textarea {
-  font-family: var(--font-body);
+  font-family: var(--font-body) ;
 }
 
 /* ── Keyframes (animation-only CSS, per migration policy) ── */

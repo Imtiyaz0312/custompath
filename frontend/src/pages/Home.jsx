@@ -48,13 +48,13 @@ const Navbar = () => {
         {/* Logo */}
         <Link
           to="/"
-          className="font-bold text-sm sm:text-base md:text-lg no-underline text-inherit hover:opacity-80 transition-opacity logo-font"
+          className="font-bold text-md sm:text-base md:text-xl no-underline text-inherit hover:opacity-80 transition-opacity logo-font"
         >
           Custom<span className="text-blue-600 logo-font">Path</span>
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex space-x-8 text-xs lg:text-sm font-medium text-gray-600">
+        <div className="hidden md:flex para-font space-x-8 text-md lg:text-md font-medium text-gray-600">
           <a
             href="#thinkingSystem"
             className="hover:text-blue-600"
@@ -119,7 +119,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {open && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-center py-8 space-y-4 md:hidden text-sm font-normal">
+          <div className="absolute para-font top-full left-0 w-full bg-white shadow-md flex flex-col items-center py-8 space-y-4 md:hidden text-sm font-normal">
             <a
               href="#thinkingSystem"
               className="w-full text-center"
@@ -233,7 +233,7 @@ const HowItWorks = () => {
   return (
     <section
       id="how-it-works"
-      className="py-24 px-4 bg-gradient-to-b from-[#B1CBFF] to-[#E2EAFB] min-h-screen flex flex-col items-center justify-center font-sans"
+      className="py-24 px-4 bg-gradient-to-b from-[#B1CBFF] to-[#E2EAFB] min-h-screen flex flex-col items-center justify-center"
     >
       {/* Header Section */}
       <div className="reveal max-w-4xl w-full mb-10">
@@ -261,7 +261,7 @@ const HowItWorks = () => {
             Personalized Strategy Plan
           </div>
           <div className="w-24 flex justify-end">
-            <div className="px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold tracking-wider uppercase text-nowrap">
+            <div className="px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 text-[7px] md:text-[10px] font-bold tracking-wider uppercase text-nowrap">
               System Output
             </div>
           </div>
@@ -716,7 +716,7 @@ const Footer = () => (
 export default function Home() {
   useReveal();
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen bg-white">
       <Navbar />
       <Hero />
       <HowItWorks />

@@ -63,7 +63,7 @@ export default function FinalCTA() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden py-8 sm:py-24 px-4 bg-[#F4F7FF] max-w-[1200px] mx-auto min-h-[700px] sm:min-h-[320px] sm:max-h-[320px] flex items-end sm:items-center font-sans">
+    <section ref={sectionRef} className="relative overflow-hidden py-8 sm:py-24 px-4 bg-[#F4F7FF] max-w-[1200px] mx-auto min-h-[700px] sm:min-h-[320px] sm:max-h-[320px] flex items-end sm:items-center para-font">
 
       {/* CSS Animations Inject ki gayi hain yahan par (Untouched) */}
       <style>
@@ -123,7 +123,7 @@ export default function FinalCTA() {
               {cta.label}
             </button>
           </div>
-          
+
         </div>
       </div>
     </section>

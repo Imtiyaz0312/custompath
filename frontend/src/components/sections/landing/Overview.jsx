@@ -49,7 +49,7 @@ export default function Overview() {
   return (
     <section
       ref={sectionRef}
-      className="py-14 px-4 bg-white min-h-[700px] lg:min-h-screen flex items-center justify-center overflow-hidden font-sans"
+      className="py-14 px-4 bg-white min-h-[700px] lg:min-h-screen flex items-center justify-center overflow-hidden para-font"
     >
       {/* Container is centered, but text inside is left-aligned */}
       <div className="max-w-[850px] 2xl:max-w-[1000px] mx-auto text-left">

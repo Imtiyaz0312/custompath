@@ -19,12 +19,12 @@ function BentoCard({ children, gridArea, animClass }) {
 export default function WhyItWorks() {
   const { heading, headingLine2, headingLine3, subheading, cards } = whyItWorksData;
   const { goals, constraintsRight, resources, center, personalized } = cards;
-  
+
   const sectionRef = useRef(null);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      
+
       // Initialize GSAP MatchMedia for responsive animations
       let mm = gsap.matchMedia();
 
@@ -43,7 +43,7 @@ export default function WhyItWorks() {
         tl.from(".gsap-header", { y: 30, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power3.out" });
 
         // Center card pops in
-        tl.from(".gsap-center", { 
+        tl.from(".gsap-center", {
           scale: 0.8, opacity: 0, duration: 0.9, ease: "back.out(1.5)", force3D: true,
         }, "-=0.3");
 
@@ -91,7 +91,7 @@ export default function WhyItWorks() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 px-4 bg-white font-sans overflow-hidden">
+    <section ref={sectionRef} className="py-24 px-4 bg-white para-font overflow-hidden">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}

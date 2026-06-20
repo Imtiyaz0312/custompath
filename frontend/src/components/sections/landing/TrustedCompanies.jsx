@@ -52,14 +52,14 @@ export default function BrandGrid() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 px-4 bg-white font-sans overflow-hidden">
+    <section ref={sectionRef} className="py-24 px-4 bg-white para-font overflow-hidden">
       <div className="w-[90vw] sm:max-w-[550px] lg:max-w-[1000px] mx-auto">
-        
+
         {/* Grid Container - Fades in first */}
         <div className="gsap-grid-container grid grid-cols-4 md:grid-cols-3 lg:grid-cols-6 border-t border-l border-slate-200/80">
-          
+
           {companies.map((brand, index) => {
-            
+
             // Insert the Center Text Block exactly before the 9th item (index 8)
             if (index === 8) {
               return (
@@ -93,16 +93,16 @@ function BrandCard({ brand }) {
   return (
     // Outer div handles the borders and background hover (kept stable for the grid lines)
     <div className="relative border-r border-b border-slate-200/80 flex items-center justify-center bg-white hover:bg-slate-50 transition-colors duration-300 group cursor-default h-[60px] sm:h-[80px] lg:h-[96px] overflow-hidden">
-      
+
       {/* Inner GSAP wrapper isolates the entrance animation from the CSS hover effects */}
       <div className="gsap-brand-logo w-full h-full flex items-center justify-center will-change-transform">
-        <img 
-          src={brand.logo} 
-          alt={brand.name} 
-          className="object-fill h-full w-full transform transition-transform duration-300 hover:drop-shadow-lg group-hover:z-10" 
+        <img
+          src={brand.logo}
+          alt={brand.name}
+          className="object-fill h-full w-full transform transition-transform duration-300 hover:drop-shadow-lg group-hover:z-10"
         />
       </div>
-      
+
     </div>
   );
 }

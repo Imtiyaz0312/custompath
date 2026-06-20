@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-white pt-16 pb-10 px-4 text-center overflow-hidden font-sans min-h-screen"
+      className="relative bg-white pt-16 pb-10 px-4 text-center overflow-hidden para-font min-h-screen"
     >
       {/* Background ambient gradients */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

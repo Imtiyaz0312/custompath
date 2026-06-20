@@ -124,7 +124,7 @@ export default function MobilePreview() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 px-4 bg-gradient-to-b from-[#F8FAFF] to-[#EEF3FF] font-sans overflow-hidden">
+    <section ref={sectionRef} className="py-24 px-4 bg-gradient-to-b from-[#F8FAFF] to-[#EEF3FF] para-font overflow-hidden">
       <div className="max-w-[1000px] mx-auto flex flex-col md:flex-row items-center justify-center gap-12 md:gap-8 lg:gap-16">
 
         {/* Left phone */}
